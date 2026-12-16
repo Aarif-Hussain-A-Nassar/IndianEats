@@ -1,34 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-
-const signatureSpices = [
-  {
-    name: "Pure Alleppey Turmeric",
-    origin: "Kerala, India",
-    desc: "Single-estate golden wonder. Lab-tested at 6.2% curcumin density (nearly double standard retail turmeric). Earthy, warm, and highly anti-inflammatory.",
-    price: 299,
-    image: "/images/spice-turmeric.png",
-    tag: "High Curcumin",
-  },
-  {
-    name: "Grade A Green Cardamom",
-    origin: "Western Ghats",
-    desc: "Hand-picked green pods with intense floral aroma. Hand-sorted by size (8.5mm pods) for premium oil concentration. Sweet, herbal warmth.",
-    price: 349,
-    image: "/images/spice-cardamom.png",
-    tag: "Aroma Grade",
-  },
-  {
-    name: "Kashmiri Mogra Saffron",
-    origin: "Pampore, Kashmir",
-    desc: "The world's most luxurious spice. 100% pure crimson threads, hand-harvested from crocus flowers. Intense floral aroma and golden coloring power.",
-    price: 649,
-    image: "/images/spice-saffron.png",
-    tag: "Premium Grade A+",
-  },
-];
+import Catalog from "./Catalog";
 
 export default function Spices() {
   // Slider states for custom blend builder
@@ -36,7 +9,7 @@ export default function Spices() {
   const [aroma, setAroma] = useState(70);
   const [floral, setFloral] = useState(30);
   const [smoky, setSmoky] = useState(50);
-  const [toastMessage, setToastMessage] = useState("");
+  const toastMessage = "";
 
   const getRecommendedBlendName = () => {
     if (heat > 75) {
@@ -56,27 +29,6 @@ export default function Spices() {
     return "Classic Indian Eats Everyday Masala";
   };
 
-  const showToast = (message: string) => {
-    setToastMessage(message);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
-  };
-
-  const addToCart = (name: string, type: string, price: number) => {
-    const currentCart = JSON.parse(localStorage.getItem("cart") || "[]");
-    currentCart.push({ name, type, price });
-    localStorage.setItem("cart", JSON.stringify(currentCart));
-    window.dispatchEvent(new Event("storage"));
-    showToast(`Added "${name}" to your Spice Bag!`);
-  };
-
-  const handleAddCustomBlend = () => {
-    const name = getRecommendedBlendName();
-    const specs = `Custom Blend (Heat: ${heat}%, Aroma: ${aroma}%, Floral: ${floral}%, Smoky: ${smoky}%)`;
-    addToCart(name, specs, 399);
-  };
-
   return (
     <section
       id="spices"
@@ -91,7 +43,7 @@ export default function Spices() {
           <h2 className="section-title">The Spice Lab</h2>
           <div className="divider" style={{ margin: "0 auto 16px", backgroundColor: "var(--terracotta)", width: "60px", height: "4px" }} />
           <p className="section-subtitle" style={{ margin: "0 auto", textAlign: "center" }}>
-            Adjust the sliders below to calibrate your perfect culinary flavor profile, or browse our raw signature single-origin single estates.
+            Adjust the sliders below to calibrate your perfect culinary flavor profile, or browse our ingredient collection below.
           </p>
         </div>
 
@@ -260,133 +212,16 @@ export default function Spices() {
             </div>
 
             <button
-              onClick={handleAddCustomBlend}
+              onClick={() => document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })}
               className="btn-primary w-full"
               style={{ marginTop: "12px", justifyContent: "center" }}
             >
-              Add Custom Blend to Bag — ₹399
+              Explore ingredients
             </button>
           </div>
         </div>
 
-        {/* ── PART 2: Signature Single estates ── */}
-        <div id="products" className="fade-up" style={{ scrollMarginTop: "90px" }}>
-          <div style={{ textAlign: "center", marginBottom: "40px" }}>
-            <span className="section-tag" style={{ color: "var(--terracotta)", fontWeight: 800 }}>
-              Single-Origin Estates
-            </span>
-            <h3 style={{ fontFamily: "var(--font-playfair)", fontSize: "1.8rem", fontWeight: 800, color: "var(--brown-dark)" }}>
-              Our Products
-            </h3>
-            <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", marginTop: "4px" }}>
-              Unblended, raw spice elements, sourced directly from single geographic properties.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "28px",
-            }}
-          >
-            {signatureSpices.map((s) => (
-              <article
-                key={s.name}
-                className="card spice-card"
-                style={{
-                  position: "relative",
-                  transition: "transform var(--transition), box-shadow var(--transition)",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                {/* Tag badge */}
-                <span
-                  style={{
-                    position: "absolute",
-                    top: "16px",
-                    left: "16px",
-                    zIndex: 2,
-                    backgroundColor: "var(--terracotta)",
-                    color: "var(--cream)",
-                    fontSize: "0.65rem",
-                    fontWeight: 800,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    padding: "6px 14px",
-                    borderRadius: "var(--radius-full)",
-                    boxShadow: "var(--shadow-sm)",
-                  }}
-                >
-                  {s.tag}
-                </span>
-
-                {/* Image */}
-                <div style={{ position: "relative", height: "230px", overflow: "hidden" }}>
-                  <Image
-                    src={s.image}
-                    alt={s.name}
-                    fill
-                    className="spice-img"
-                    style={{ objectFit: "cover", transition: "transform 0.4s ease" }}
-                  />
-                </div>
-
-                {/* Content */}
-                <div style={{ padding: "28px", display: "flex", flexDirection: "column", flex: 1 }}>
-                  <p
-                    style={{
-                      fontSize: "0.72rem",
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
-                      color: "var(--sage-dark)",
-                      marginBottom: "6px",
-                      fontWeight: 800,
-                    }}
-                  >
-                    {s.origin}
-                  </p>
-                  <h4
-                    style={{
-                      fontFamily: "var(--font-playfair)",
-                      fontSize: "1.35rem",
-                      fontWeight: 700,
-                      color: "var(--brown-dark)",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    {s.name}
-                  </h4>
-                  <p
-                    style={{
-                      fontSize: "0.88rem",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.7,
-                      marginBottom: "24px",
-                      flex: 1,
-                    }}
-                  >
-                    {s.desc}
-                  </p>
-
-                  <div className="flex justify-between items-center mt-auto pt-4 border-t" style={{ borderColor: "rgba(0,0,0,0.06)" }}>
-                    <span style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--terracotta)" }}>
-                      ₹{s.price}
-                    </span>
-                    <button
-                      onClick={() => addToCart(s.name, "Single-Estate Spice Jar", s.price)}
-                      className="btn-primary"
-                      style={{ fontSize: "0.7rem", padding: "10px 22px" }}
-                    >
-                      Add to Bag
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+        <Catalog />
       </div>
 
       {/* Floating Interactive Toast Notification */}

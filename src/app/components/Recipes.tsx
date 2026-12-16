@@ -126,7 +126,7 @@ export default function Recipes() {
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [servings, setServings] = useState<number>(4);
   const [checkedSteps, setCheckedSteps] = useState<boolean[]>([]);
-  const [toastMessage, setToastMessage] = useState("");
+  const toastMessage = "";
 
   const tabs = ["All", "Quick", "Regional Classics", "Vegetarian Crowds"];
 
@@ -152,25 +152,6 @@ export default function Recipes() {
     setCheckedSteps(updated);
   };
 
-  const showToast = (message: string) => {
-    setToastMessage(message);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
-  };
-
-  const addSpiceKitToCart = (recipeName: string, price: number) => {
-    const name = `${recipeName} Custom Spice Pack`;
-    const type = "Specialty Recipe Spice Kit";
-    
-    const currentCart = JSON.parse(localStorage.getItem("cart") || "[]");
-    currentCart.push({ name, type, price });
-    localStorage.setItem("cart", JSON.stringify(currentCart));
-    window.dispatchEvent(new Event("storage"));
-    
-    showToast(`Added "${name}" to your Spice Bag!`);
-  };
-
   return (
     <section id="recipes" style={{ backgroundColor: "var(--cream)", padding: "clamp(60px,8vw,110px) 0" }}>
       <div className="container">
@@ -182,7 +163,7 @@ export default function Recipes() {
           <h2 className="section-title">Interactive Recipes</h2>
           <div className="divider" style={{ margin: "0 auto 16px", backgroundColor: "var(--gold)", width: "60px", height: "4px" }} />
           <p className="section-subtitle" style={{ margin: "0 auto", textAlign: "center" }}>
-            Explore step-by-step guides developed by regional home chefs, with scaling measurements and add-to-bag spice bundles.
+            Explore step-by-step guides developed by regional home chefs, with scaling measurements and ingredient inspiration.
           </p>
         </div>
 
@@ -517,22 +498,22 @@ export default function Recipes() {
             >
               <div>
                 <p style={{ fontSize: "0.68rem", fontWeight: 800, color: "var(--sage-dark)", textTransform: "uppercase" }}>
-                  Specialty Recipe Masala Pack
+                  Explore our pantry
                 </p>
                 <p style={{ fontSize: "0.78rem", color: "var(--text-secondary)", marginTop: "2px" }}>
-                  All required raw spices, calibrated for your servings
+                  Choose individual ingredients from our catalog
                 </p>
               </div>
 
               <button
                 onClick={() => {
-                  addSpiceKitToCart(selectedRecipe.name, selectedRecipe.spiceKitPrice);
+                  document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
                   closeRecipeModal();
                 }}
                 className="btn-primary"
                 style={{ fontSize: "0.75rem" }}
               >
-                Add Spice Kit — ₹{selectedRecipe.spiceKitPrice}
+                Browse ingredients
               </button>
             </div>
           </div>
