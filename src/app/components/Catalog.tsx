@@ -23,12 +23,20 @@ function ProductCard({ product: p, announce }: {product: Product; announce: (s:s
   </article>;
 }
 export default function Catalog() {
-  const [query,setQuery]=useState(''); const [category,setCategory]=useState('All'); const [message,setMessage]=useState('');
+  const [sort,setSort]=useState('featured'); const [query,setQuery]=useState(''); const [category,setCategory]=useState('All'); const [message,setMessage]=useState('');
   useEffect(()=>{const search=(e:Event)=>{setQuery((e as CustomEvent<string>).detail);setCategory('All');};window.addEventListener('catalog-search',search);return()=>window.removeEventListener('catalog-search',search);},[]);
-  const visible=products.filter(p=>(category==='All'||p.category===category)&&`${p.name} ${p.description}`.toLowerCase().includes(query.toLowerCase()));
+  useEffect(() => {
+    const browse = (event: Event) => {
+      const detail = (event as CustomEvent<{category: string; query: string}>).detail;
+      setCategory(detail.category); setQuery(detail.query);
+    };
+    window.addEventListener('catalog-browse', browse);
+    return () => window.removeEventListener('catalog-browse', browse);
+  }, []);
+  const visible=products.filter(p=>(category==='All'||p.category===category)&&`${p.name} ${p.description}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>sort==='price-low'?a.variants[0].price-b.variants[0].price:sort==='price-high'?b.variants[0].price-a.variants[0].price:sort==='name'?a.name.localeCompare(b.name):0);
   return <div id="products" className="catalog"><div className="catalog-heading"><span className="section-tag">The Indian Eats pantry</span><h2 className="section-title">Our Products</h2><p>Everyday ingredients. A world of flavour.</p><p className="sample-note">Local preview · All images, prices, pack sizes and stock are samples. Test payments only.</p></div>
-    <div className="catalog-filters"><label>Search products<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try cardamom or honey" /></label><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}>{['All','Spices','Coffee & drinks','Sweeteners'].map(c=><option key={c}>{c}</option>)}</select></label><a className="btn-outline" href="/checkout">View bag</a></div>
+    <div className="catalog-filters"><label>Search products<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try cardamom or honey" /></label><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}>{['All','Spices','Coffee & drinks','Sweeteners'].map(c=><option key={c}>{c}</option>)}</select></label><label>Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Original order</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label><a className="btn-outline" href="/checkout">View bag</a></div>
     <p aria-live="polite">{visible.length} products</p><p role="status" className="catalog-status">{message}</p>
-    {visible.length ? <div className="product-grid">{visible.map(p=><ProductCard key={p.id} product={p} announce={setMessage}/>)}</div> : <p>No products found. Try another search or category.</p>}
+    {visible.length ? <div className="product-grid">{visible.map(p=><ProductCard key={p.id} product={p} announce={setMessage}/>)}</div> : <div className="catalog-empty"><p>No products found. Try another search or category.</p><button className="btn-outline" onClick={()=>{setQuery('');setCategory('All');}}>Clear filters</button></div>}
   </div>;
 }

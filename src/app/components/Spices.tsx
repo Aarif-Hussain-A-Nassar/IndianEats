@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Catalog from "./Catalog";
 
 export default function Spices() {
   // Slider states for custom blend builder
@@ -43,7 +42,7 @@ export default function Spices() {
           <h2 className="section-title">The Spice Lab</h2>
           <div className="divider" style={{ margin: "0 auto 16px", backgroundColor: "var(--terracotta)", width: "60px", height: "4px" }} />
           <p className="section-subtitle" style={{ margin: "0 auto", textAlign: "center" }}>
-            Adjust the sliders below to calibrate your perfect culinary flavor profile, or browse our ingredient collection below.
+            Explore a flavour profile with the sliders, then choose ingredients from our pantry.
           </p>
         </div>
 
@@ -221,7 +220,6 @@ export default function Spices() {
           </div>
         </div>
 
-        <Catalog />
       </div>
 
       {/* Floating Interactive Toast Notification */}

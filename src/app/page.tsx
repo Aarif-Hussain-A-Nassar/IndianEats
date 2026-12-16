@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
+import Storefront from "./components/Storefront";
+import Catalog from "./components/Catalog";
 import Features from "./components/Features";
-import Spices from "./components/Spices";
 import Recipes from "./components/Recipes";
 import About from "./components/About";
 import Testimonials from "./components/Testimonials";
@@ -13,10 +13,10 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
-        <Features />
-        <Spices />
+        <Storefront />
+        <section className="store-catalog-section"><div className="container"><Catalog /></div></section>
         <Recipes />
+        <Features />
         <About />
         <Testimonials />
         <Newsletter />

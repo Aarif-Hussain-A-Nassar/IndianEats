@@ -13,9 +13,7 @@ interface CartItem {
 
 const navLinks = [
   { label: "Home", href: "#hero", emoji: "🏠" },
-  { label: "Manifesto", href: "#features", emoji: "📜" },
-  { label: "Spice Lab", href: "#spices", emoji: "🧪" },
-  { label: "Products", href: "#products", emoji: "🌶️" },
+  { label: "Shop", href: "#products", emoji: "🌶️" },
 
   { label: "Recipes", href: "#recipes", emoji: "🍲" },
   { label: "Our Story", href: "#about", emoji: "✨" },
@@ -302,7 +300,7 @@ export default function Navbar() {
 
               {/* CTA Button (Desktop only) */}
               <a
-                href="#spices"
+                href="#products"
                 className="nav-cta-btn"
                 style={{
                   marginLeft: "6px",
@@ -464,7 +462,7 @@ export default function Navbar() {
           {/* Mobile Bottom CTA */}
           <div style={{ marginTop: "32px", display: "flex", flexDirection: "column", gap: "12px" }}>
             <a
-              href="#spices"
+              href="#products"
               onClick={() => setMenuOpen(false)}
               style={{
                 display: "block",
@@ -619,7 +617,7 @@ export default function Navbar() {
                     Your spice bag is empty.<br />Browse our collection to fill your bag.
                   </p>
                   <button
-                    onClick={() => { setCartOpen(false); window.location.hash = "#spices"; }}
+                    onClick={() => { setCartOpen(false); window.location.hash = "#products"; }}
                     style={{
                       padding: "12px 24px",
                       background: "linear-gradient(135deg, var(--terracotta), var(--gold))",
@@ -633,7 +631,7 @@ export default function Navbar() {
                       cursor: "pointer",
                     }}
                   >
-                    Open Spice Lab
+                    Browse products
                   </button>
                 </div>
               ) : (
@@ -936,3 +934,4 @@ export default function Navbar() {
     </>
   );
 }
+

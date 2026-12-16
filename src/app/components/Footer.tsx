@@ -4,10 +4,10 @@ import Link from "next/link";
 import { LogoFull } from "./BrandLogos";
 
 const footerLinks = {
-  "Spice Lab": [
-    { label: "Flavor Profiler", href: "#spices" },
-    { label: "Custom Blend Builder", href: "#spices" },
-    { label: "Single-Origin Jars", href: "#spices" },
+  "Our Pantry": [
+    { label: "All Products", href: "#products" },
+    { label: "Interactive Recipes", href: "#recipes" },
+    { label: "Your Bag", href: "/checkout" },
   ],
   Manifesto: [
     { label: "Purity Blueprint", href: "#features" },
