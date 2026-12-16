@@ -1,5 +1,6 @@
 "use client";
 import Link from 'next/link';
+import RegistrationNotice from '../components/RegistrationNotice';
 import { FormEvent, useEffect, useState } from 'react';
 import { CartItem, readCart, saveCart } from '@/lib/cart';
 import { money } from '@/lib/catalog';
@@ -28,5 +29,6 @@ export default function Checkout(){
     {pending&&<button className="btn-primary" disabled={busy} onClick={()=>void verify(pending)}>Check payment status</button>}
     {!items.length?<section className="card checkout-panel"><h2>Your bag is empty</h2><p>Explore our 23 pantry essentials to get started.</p><Link href="/#products" className="btn-primary">Browse products</Link></section>:<div className="checkout-grid"><section className="card checkout-panel"><h2>Order summary</h2>{groups.map(item=><div key={`${item.id}:${item.variant}`} className="bag-line"><div><h3>{item.name}</h3><p>{item.type} · {money(item.price*100)} each</p></div><label>Quantity<input aria-label={`${item.name} ${item.type} quantity`} disabled={busy||!!pending} type="number" min={1} max={20} value={item.quantity} onChange={e=>change(item,Math.max(1,Math.min(20,Number(e.target.value)||1)))}/></label><strong>{money(item.price*100*item.quantity)}</strong><button disabled={busy||!!pending} className="remove-item" onClick={()=>change(item,0)}>Remove</button></div>)}<div className="bag-total"><span>Test total</span><strong>{money(total)}</strong></div><p>Shipping and tax are not calculated in this local preview. Final rules must be configured before launch.</p></section>
       <form onSubmit={checkout} className="card checkout-panel checkout-form"><h2>Delivery details</h2><p>Use sample details for testing.</p><label>Full name<input name="name" required maxLength={100} autoComplete="name" /></label><label>Email<input name="email" type="email" required maxLength={150} autoComplete="email" /></label><label>Indian mobile number<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" placeholder="10 digits" autoComplete="tel-national" /></label><label>Delivery address<textarea name="address" required maxLength={500} autoComplete="street-address" /></label><label>PIN code<input name="pincode" required pattern="[1-9][0-9]{5}" inputMode="numeric" autoComplete="postal-code" /></label><button className="btn-primary" disabled={busy||!!pending} type="submit">{busy?'Processing…':`Pay ${money(total)} in test mode`}</button><p>Razorpay test keys must be configured locally to open the payment form.</p></form></div>}</>}
+    <RegistrationNotice compact />
   </main>;
 }

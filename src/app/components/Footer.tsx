@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LogoFull } from "./BrandLogos";
+import RegistrationNotice from "./RegistrationNotice";
 
 const footerLinks = {
   "Our Pantry": [
@@ -153,6 +154,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
+        <RegistrationNotice />
         <div
           style={{
             borderTop: "1px solid rgba(254,244,185,0.08)",
