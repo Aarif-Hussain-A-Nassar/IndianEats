@@ -313,3 +313,16 @@ h1, h2, h3, h4 {
 .registration-explanation { padding:30px 0; }.registration-explanation h2,.registration-verification h2 { font-family:var(--font-playfair); font-size:1.3rem; margin-bottom:12px; }.registration-explanation p,.registration-verification p { font-size:.85rem; line-height:1.8; margin-bottom:12px; color:var(--text-secondary); }
 .registration-verification { border:1px solid var(--border); border-radius:18px; padding:25px; background:var(--card-bg); margin-bottom:30px; }.registration-verification .btn-primary { margin-top:10px; }
 @media(max-width:650px) { .registration-notice { align-items:flex-start; flex-direction:column; gap:16px; }.registration-certificate-heading,.registration-id { padding:24px 20px; }.registration-certificate dl { padding:5px 20px; }.registration-certificate dl>div { grid-template-columns:1fr; gap:4px; }.registration-page { padding-top:25px; } }
+/* Official logo extracted unchanged from the supplied registration certificate. */
+.registration-identity { display:flex; align-items:center; gap:26px; min-width:0; }
+.registration-logo-panel { flex:0 0 160px; width:160px; padding:20px 18px; background:#fff; border-radius:12px; border:1px solid rgba(255,255,255,.6); }
+.registration-logo { display:block; width:100%; height:auto; }
+.registration-details { min-width:0; }
+footer .registration-notice { padding:28px 30px; background:linear-gradient(110deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); border-color:rgba(254,244,185,.2); }
+footer .registration-label { color:var(--gold); font-size:.62rem; letter-spacing:.13em; }
+footer .registration-number { font-size:clamp(1.15rem,2.4vw,1.55rem); letter-spacing:.06em; margin-top:8px; }
+footer .registration-caption { line-height:1.7; margin-top:8px; }
+footer .registration-link { flex-shrink:0; border:1px solid rgba(254,244,185,.3); border-radius:30px; padding:12px 18px; text-decoration:none; font-size:.73rem; transition:background .2s,border-color .2s; }
+footer .registration-link:hover { background:rgba(254,244,185,.09); border-color:var(--gold); }
+@media(max-width:850px) { footer .registration-notice { flex-direction:column; align-items:flex-start; gap:22px; } }
+@media(max-width:450px) { footer .registration-notice { padding:22px 18px; }.registration-identity { flex-wrap:wrap; gap:18px; }.registration-logo-panel { flex-basis:132px; width:132px; padding:14px 16px; }footer .registration-link { width:100%; text-align:center; } }
