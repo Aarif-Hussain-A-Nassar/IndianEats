@@ -86,7 +86,7 @@ export const recipesData: Recipe[] = [
     time: "25 min",
     timeMinutes: 25,
     difficulty: "Easy",
-    image: "/images/products/pepper.svg", // Ingredient illustration until recipe photography is available
+    image: "/images/recipe-kerala-prawn-roast.png",
     desc: "A hot, dry curry of wild prawns tossed with cracked black pepper, curry leaves, and toasted coconut flakes.",
     ingredients: [
       { name: "Prawns, cleaned (g)", baseQty: 400, unit: "g" },
@@ -105,7 +105,7 @@ export const recipesData: Recipe[] = [
   },
   {
     name: "Cardamom Ginger Coffee", category: "Quick", time: "15 min", timeMinutes: 15, difficulty: "Easy",
-    image: "/images/products/ginger-coffee.svg",
+    image: "/images/recipe-ginger-coffee.png",
     desc: "A warming coffee with ginger, fragrant cardamom and a little jaggery. Adjust the cups to suit your table.",
     ingredients: [
       { name: "Water", baseQty: 800, unit: "ml" },
@@ -117,4 +117,6 @@ export const recipesData: Recipe[] = [
     steps: ["Bring the water, crushed ginger and cardamom to a gentle simmer in a saucepan.", "Simmer for 5 minutes to infuse the spices. Stir in the ground coffee and take off the heat.", "Steep for 3 minutes, then strain through a fine coffee filter into a heatproof jug.", "Stir in the jaggery to taste and divide between cups. Serve warm."],
   },
 ];
+
+
 
