@@ -7,23 +7,28 @@ import { readCart, saveCart } from '@/lib/cart';
 function ProductCard({ product: p, announce }: {product: Product; announce: (s:string)=>void}) {
   const [variant, setVariant] = useState('small');
   const [quantity, setQuantity] = useState(1);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const v = p.variants.find(v => v.id === variant)!;
   return <article className="card product-card">
     <Image src={p.image} alt={`${p.name} — placeholder packaging illustration`} width={640} height={480} />
-    <div className="product-content"><span className="section-tag">{p.category}</span><h3>{p.name}</h3><p>{p.description}</p>
-      <details><summary>Product details</summary><p>Sample pack options for {p.name}. Packaging, availability and final product information will be confirmed before launch.</p></details>
-      <label>Pack size<select value={variant} onChange={e=>setVariant(e.target.value)}>{p.variants.map(v=><option key={v.id} value={v.id}>{v.label} — {money(v.price)}</option>)}</select></label>
-      <label>Quantity<input type="number" min={1} max={p.stock} value={quantity} onChange={e=>setQuantity(Math.max(1,Math.min(p.stock,Number(e.target.value)||1)))} /></label>
+    <div className="product-content"><span className="section-tag">{p.category}</span><h3>{p.name}</h3><p className="product-description">{p.description}</p>
+      <button className="product-options-toggle" aria-expanded={optionsOpen} aria-controls={`options-${p.id}`} onClick={()=>setOptionsOpen(!optionsOpen)}>{v.label}{quantity > 1 ? ` × ${quantity}` : ''} <span aria-hidden="true">{optionsOpen ? '−' : '⌄'}</span><span className="sr-only"> — choose options for {p.name}</span></button>
+      <div id={`options-${p.id}`} className={`product-options${optionsOpen ? ' is-open' : ''}`}>
+      <details><summary>Details</summary><p>{p.description} Sample pack options for {p.name}. Packaging, availability and final product information will be confirmed before launch.</p></details>
+      <label>Pack size<select aria-label={`${p.name} pack size`} value={variant} onChange={e=>setVariant(e.target.value)}>{p.variants.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label>
+      <label className="product-quantity">Quantity<input aria-label={`${p.name} quantity`} type="number" min={1} max={p.stock} value={quantity} onChange={e=>setQuantity(Math.max(1,Math.min(p.stock,Math.round(Number(e.target.value)||1))))} /></label>
+      </div>
       <div className="product-actions"><strong>{money(v.price * quantity)}</strong><button className="btn-primary" onClick={()=>{
         const items=readCart();
         if(items.filter(i=>i.id===p.id).length+quantity>p.stock || items.length+quantity>100) {announce('Sample stock limit reached. Please review your bag.');return;}
         try {saveCart([...items,...Array.from({length:quantity},()=>({id:p.id,variant:v.id,name:p.name,type:v.label,price:v.price/100}))]);announce(`${quantity} × ${p.name} added to your bag.`);} catch {announce('Could not save your bag. Please enable browser storage.');}
-      }}>Add to bag</button></div>
+      }} aria-label={`Add ${p.name} to bag`}><span className="product-add-desktop">Add to bag</span><span className="product-add-mobile">Add +</span></button></div>
     </div>
   </article>;
 }
 export default function Catalog() {
   const [sort,setSort]=useState('featured'); const [query,setQuery]=useState(''); const [category,setCategory]=useState('All'); const [message,setMessage]=useState('');
+  useEffect(()=>{if(!message)return; const timer=setTimeout(()=>setMessage(''),4000);return()=>clearTimeout(timer);},[message]);
   useEffect(()=>{const search=(e:Event)=>{setQuery((e as CustomEvent<string>).detail);setCategory('All');};window.addEventListener('catalog-search',search);return()=>window.removeEventListener('catalog-search',search);},[]);
   useEffect(() => {
     const browse = (event: Event) => {
