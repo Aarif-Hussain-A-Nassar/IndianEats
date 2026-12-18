@@ -4,7 +4,7 @@ export const products = [
     "name": "Cardamom",
     "description": "Fragrant pods for rice dishes, desserts and tea.",
     "category": "Spices",
-    "image": "/images/products/cardamom.svg",
+    "image": "/images/products/jars/cardamom.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -25,7 +25,7 @@ export const products = [
     "name": "Cardamom Seeds",
     "description": "Aromatic seeds ready for grinding or infusing.",
     "category": "Spices",
-    "image": "/images/products/cardamom-seeds.svg",
+    "image": "/images/products/jars/cardamom-seeds.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -46,7 +46,7 @@ export const products = [
     "name": "Black Cardamom",
     "description": "Bold, smoky pods for savoury cooking.",
     "category": "Spices",
-    "image": "/images/products/black-cardamom.svg",
+    "image": "/images/products/jars/black-cardamom.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -67,7 +67,7 @@ export const products = [
     "name": "Cloves",
     "description": "Warm, aromatic whole cloves for spice mixes.",
     "category": "Spices",
-    "image": "/images/products/cloves.svg",
+    "image": "/images/products/jars/cloves.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -88,7 +88,7 @@ export const products = [
     "name": "Pepper",
     "description": "Peppercorns for freshly ground seasoning.",
     "category": "Spices",
-    "image": "/images/products/pepper.svg",
+    "image": "/images/products/jars/pepper.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -109,7 +109,7 @@ export const products = [
     "name": "Nutmeg",
     "description": "Whole nutmeg for grating into sweet or savoury dishes.",
     "category": "Spices",
-    "image": "/images/products/nutmeg.svg",
+    "image": "/images/products/jars/nutmeg.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -130,7 +130,7 @@ export const products = [
     "name": "Nutmeg Mace",
     "description": "Delicate mace for fragrant spice blends.",
     "category": "Spices",
-    "image": "/images/products/nutmeg-mace.svg",
+    "image": "/images/products/jars/nutmeg-mace.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -151,7 +151,7 @@ export const products = [
     "name": "Fennel Seeds",
     "description": "Sweet, aromatic seeds for cooking and infusions.",
     "category": "Spices",
-    "image": "/images/products/fennel-seeds.svg",
+    "image": "/images/products/jars/fennel-seeds.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -172,7 +172,7 @@ export const products = [
     "name": "Asafoetida",
     "description": "A pungent seasoning used in small quantities.",
     "category": "Spices",
-    "image": "/images/products/asafoetida.svg",
+    "image": "/images/products/jars/asafoetida.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -193,7 +193,7 @@ export const products = [
     "name": "Kodampuli",
     "description": "A souring ingredient for curries and stews.",
     "category": "Spices",
-    "image": "/images/products/kodampuli.svg",
+    "image": "/images/products/jars/kodampuli.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -214,7 +214,7 @@ export const products = [
     "name": "Cinnamon Rolls",
     "description": "Rolled cinnamon bark for warming infusions.",
     "category": "Spices",
-    "image": "/images/products/cinnamon-rolls.svg",
+    "image": "/images/products/jars/cinnamon-rolls.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -235,7 +235,7 @@ export const products = [
     "name": "Cinnamon Scales",
     "description": "Pieces of cinnamon bark for everyday cooking.",
     "category": "Spices",
-    "image": "/images/products/cinnamon-scales.svg",
+    "image": "/images/products/jars/cinnamon-scales.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -256,7 +256,7 @@ export const products = [
     "name": "Coffee Beans",
     "description": "Coffee beans for grinding and brewing.",
     "category": "Coffee & drinks",
-    "image": "/images/products/coffee-beans.svg",
+    "image": "/images/products/jars/coffee-beans.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -277,7 +277,7 @@ export const products = [
     "name": "Coriander",
     "description": "Coriander seeds for roasting and grinding.",
     "category": "Spices",
-    "image": "/images/products/coriander.svg",
+    "image": "/images/products/jars/coriander.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -298,7 +298,7 @@ export const products = [
     "name": "Crushed Chilli",
     "description": "Chilli flakes for adding heat and texture.",
     "category": "Spices",
-    "image": "/images/products/crushed-chilli.svg",
+    "image": "/images/products/jars/crushed-chilli.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -319,7 +319,7 @@ export const products = [
     "name": "Cumin",
     "description": "Earthy seeds for tempering and spice blends.",
     "category": "Spices",
-    "image": "/images/products/cumin.svg",
+    "image": "/images/products/jars/cumin.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -340,7 +340,7 @@ export const products = [
     "name": "Fenugreek",
     "description": "Distinctive seeds for curries and pickles.",
     "category": "Spices",
-    "image": "/images/products/fenugreek.svg",
+    "image": "/images/products/jars/fenugreek.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -361,7 +361,7 @@ export const products = [
     "name": "Ginger",
     "description": "Ginger for warming, aromatic cooking.",
     "category": "Spices",
-    "image": "/images/products/ginger.svg",
+    "image": "/images/products/jars/ginger.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -382,7 +382,7 @@ export const products = [
     "name": "Ginger Coffee",
     "description": "A ginger coffee blend for a warming drink.",
     "category": "Coffee & drinks",
-    "image": "/images/products/ginger-coffee.svg",
+    "image": "/images/products/jars/ginger-coffee.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -403,7 +403,7 @@ export const products = [
     "name": "Star Anise",
     "description": "Star-shaped spice for aromatic cooking.",
     "category": "Spices",
-    "image": "/images/products/star-anise.svg",
+    "image": "/images/products/jars/star-anise.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -424,7 +424,7 @@ export const products = [
     "name": "Turmeric Root",
     "description": "Whole turmeric root for culinary use.",
     "category": "Spices",
-    "image": "/images/products/turmeric-root.svg",
+    "image": "/images/products/jars/turmeric-root.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -445,7 +445,7 @@ export const products = [
     "name": "Marayoor Sarkara",
     "description": "Jaggery for sweetening drinks and traditional recipes.",
     "category": "Sweeteners",
-    "image": "/images/products/marayoor-sarkara.svg",
+    "image": "/images/products/jars/marayoor-sarkara.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -466,7 +466,7 @@ export const products = [
     "name": "Natural Honey",
     "description": "Honey for drizzling, cooking and sweetening.",
     "category": "Sweeteners",
-    "image": "/images/products/natural-honey.svg",
+    "image": "/images/products/jars/natural-honey.webp",
     "stock": 20,
     "sample": true,
     "variants": [
@@ -485,3 +485,5 @@ export const products = [
 ];
 export type Product = typeof products[number];
 export const money = (paise: number) => new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR'}).format(paise / 100);
+
+

@@ -1,0 +1,3 @@
+const fs=require('fs'),sharp=require('sharp');
+const dir='C:/Users/aarif/.codex/generated_images/01a27d6e-7d2a-7623-9fa1-1785d98d4b86';
+(async()=>{const files=fs.readdirSync(dir).filter(f=>f.endsWith('.png')).sort();fs.writeFileSync('tmp/imagegen/files.json',JSON.stringify(files));const tiles=await Promise.all(files.map(async(f,i)=>({input:await sharp(dir+'/'+f).resize(240,180).extend({bottom:24,background:'white'}).composite([{input:Buffer.from(`<svg width="240" height="24"><text x="8" y="18" font-size="18">${i}</text></svg>`),top:180,left:0}]).png().toBuffer(),left:(i%4)*240,top:Math.floor(i/4)*204})));await sharp({create:{width:960,height:Math.ceil(files.length/4)*204,channels:3,background:'white'}}).composite(tiles).png().toFile('tmp/imagegen/contact.png');})();

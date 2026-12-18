@@ -10,7 +10,7 @@ function ProductCard({ product: p, announce }: {product: Product; announce: (s:s
   const [optionsOpen, setOptionsOpen] = useState(false);
   const v = p.variants.find(v => v.id === variant)!;
   return <article className="card product-card">
-    <Image src={p.image} alt={`${p.name} — placeholder packaging illustration`} width={640} height={480} />
+    <Image src={p.image} alt={`${p.name} — AI-generated illustrative product photo`} width={800} height={600} sizes="(max-width: 700px) 50vw, (max-width: 1000px) 50vw, 25vw" />
     <div className="product-content"><span className="section-tag">{p.category}</span><h3>{p.name}</h3><p className="product-description">{p.description}</p>
       <button className="product-options-toggle" aria-expanded={optionsOpen} aria-controls={`options-${p.id}`} onClick={()=>setOptionsOpen(!optionsOpen)}>{v.label}{quantity > 1 ? ` × ${quantity}` : ''} <span aria-hidden="true">{optionsOpen ? '−' : '⌄'}</span><span className="sr-only"> — choose options for {p.name}</span></button>
       <div id={`options-${p.id}`} className={`product-options${optionsOpen ? ' is-open' : ''}`}>
@@ -45,3 +45,4 @@ export default function Catalog() {
     {visible.length ? <div className="product-grid">{visible.map(p=><ProductCard key={p.id} product={p} announce={setMessage}/>)}</div> : <div className="catalog-empty"><p>No products found. Try another search or category.</p><button className="btn-outline" onClick={()=>{setQuery('');setCategory('All');}}>Clear filters</button></div>}
   </div>;
 }
+

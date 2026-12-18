@@ -48,10 +48,11 @@ export default function Storefront() {
       </div>
 
       <div className="store-section-heading"><div><span className="section-tag">Find your favourites</span><h2>Shop the pantry</h2></div><button onClick={() => browse()} className="store-text-link">View all products ↗</button></div>
-      <div className="store-category-tiles">{categories.map(c => <button key={c.name} onClick={() => browse(c.name)}><Image src={`/images/products/${c.image}.svg`} alt="" width={160} height={120} /><span><small>{c.mark} / THE COLLECTION</small><strong>{c.name}</strong><span>{c.description}</span></span><b aria-hidden="true">↗</b></button>)}</div>
+      <div className="store-category-tiles">{categories.map(c => <button key={c.name} onClick={() => browse(c.name)}><Image src={products.find(p => p.id === c.image)!.image} alt="" width={160} height={120} /><span><small>{c.mark} / THE COLLECTION</small><strong>{c.name}</strong><span>{c.description}</span></span><b aria-hidden="true">↗</b></button>)}</div>
 
-      <div className="store-section-heading"><div><span className="section-tag">A place to begin</span><h2>Featured ingredients</h2></div><span className="store-sample-label">Illustrative packs & prices</span></div>
-      <div className="store-featured">{featured.map(p => <article key={p.id}><button className="featured-image" aria-label={`View ${p.name} pack options`} onClick={() => browse("All", p.name)}><Image src={p.image} alt={`${p.name} placeholder packaging`} width={640} height={480} /></button><div><span className="section-tag">{p.category}</span><h3>{p.name}</h3><p>From {money(p.variants[0].price)}</p><button className="store-text-link" onClick={() => browse("All", p.name)}>Choose pack →</button></div></article>)}</div>
+      <div className="store-section-heading"><div><span className="section-tag">A place to begin</span><h2>Featured ingredients</h2></div><span className="store-sample-label">Illustrative photos · Sample prices</span></div>
+      <div className="store-featured">{featured.map(p => <article key={p.id}><button className="featured-image" aria-label={`View ${p.name} pack options`} onClick={() => browse("All", p.name)}><Image src={p.image} alt={`${p.name} AI-generated illustrative product photo`} width={800} height={600} sizes="(max-width: 700px) 50vw, 25vw" /></button><div><span className="section-tag">{p.category}</span><h3>{p.name}</h3><p>From {money(p.variants[0].price)}</p><button className="store-text-link" onClick={() => browse("All", p.name)}>Choose pack →</button></div></article>)}</div>
     </section>
   );
 }
+
